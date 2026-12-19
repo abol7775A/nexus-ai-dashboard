@@ -1,0 +1,86 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NEXUS AI Dashboard</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+
+<div class="sidebar">
+    <h2 class="logo">NEXUS<span>.</span></h2>
+
+    <p class="menu-title">MENU</p>
+    <a class="active" href="/">◈ Dashboard</a>
+    <a href="#projects">▣ Projects</a>
+    <a href="#tasks">✓ Tasks</a>
+    <a href="#analytics">▥ Analytics</a>
+
+    <div class="profile">
+        <div class="avatar">N</div>
+        <div>
+            <b>Administrator</b>
+            <small>Pro Account</small>
+        </div>
+    </div>
+</div>
+
+<main class="main">
+    <header>
+        <div>
+            <p class="muted">WORKSPACE / OVERVIEW</p>
+            <h1>Dashboard</h1>
+            <p class="muted">Welcome back to your workspace.</p>
+        </div>
+        <div class="online">● SYSTEM ONLINE</div>
+    </header>
+
+    <section class="hero">
+        <div>
+            <span class="tag">NEXUS INTELLIGENCE</span>
+            <h2>Your workspace.<br><span>Your universe.</span></h2>
+            <p>Manage your projects and track your progress.</p>
+            <a href="#tasks" class="button">Explore Dashboard →</a>
+        </div>
+        <div class="orb">N</div>
+    </section>
+
+    <section class="stats">
+        <div class="card">
+            <p>Total Projects</p>
+            <h2>12</h2>
+            <small>Workspace projects</small>
+        </div>
+        <div class="card">
+            <p>Total Tasks</p>
+            <h2>{{ tasks|length }}</h2>
+            <small>All workspace tasks</small>
+        </div>
+        <div class="card">
+            <p>Completed Tasks</p>
+            <h2>{{ tasks|selectattr('done')|list|length }}</h2>
+            <small>Successfully completed</small>
+        </div>
+    </section>
+
+    <section class="panel" id="tasks">
+        <h2>Recent Tasks</h2>
+        {% for task in tasks %}
+        <div class="task">
+            <span>{{ task.name }}</span>
+            {% if task.done %}
+                <span class="done">Completed</span>
+            {% else %}
+                <span class="pending">In progress</span>
+            {% endif %}
+        </div>
+        {% endfor %}
+    </section>
+
+    <footer>NEXUS AI © 2026 — Built with Python & CSS</footer>
+</main>
+
+</body>
+</html>
